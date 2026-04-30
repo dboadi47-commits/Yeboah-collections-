@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yeboah Collections</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#C9963A;--gold-light:#E8C47A;--gold-pale:#F5E6C8;--black:#0A0A0A;--dark:#111;--dark2:#1A1A1A;--dark3:#242424;--gray:#888;--light:#F9F6F1;--white:#fff;--red:#C0392B}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jost',sans-serif;background:var(--light);color:var(--black);min-height:100vh}
+.serif{font-family:'Cormorant Garamond',serif}
+
+/* NAV */
+.nav{background:var(--black);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;height:68px;border-bottom:1px solid #222}
+.nav-left{display:flex;align-items:center;gap:.8rem}
+.hist-btn{background:#1a1a1a;border:1px solid #333;color:#aaa;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1}
+.hist-btn:hover:not(:disabled){background:var(--gold);color:var(--black);border-color:var(--gold)}
+.hist-btn:disabled{opacity:.25;cursor:default}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--gold);letter-spacing:2px;cursor:pointer;text-transform:uppercase}
+.nav-logo span{color:#fff;font-weight:300}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-link{color:#ccc;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:color .2s;background:none;border:none;font-family:'Jost',sans-serif}
+.nav-link:hover,.nav-link.active{color:var(--gold)}
+.cart-btn{background:var(--gold);color:var(--black);border:none;padding:.5rem 1.2rem;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-weight:600;transition:background .2s}
+.cart-btn:hover{background:var(--gold-light)}
+.badge{background:var(--black);color:var(--gold);border-radius:50%;width:20px;height:20px;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* HERO */
+.hero{background:var(--black);min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:4rem 2rem}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover;opacity:.18}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(201,150,58,.03) 30px,rgba(201,150,58,.03) 60px)}
+.hero-content{position:relative;max-width:680px;margin-left:6vw}
+.hero-tag{display:inline-block;color:var(--gold);font-size:.72rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:1.5rem;border-left:2px solid var(--gold);padding-left:1rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);color:#fff;line-height:1.05;font-weight:300;margin-bottom:1.5rem}
+.hero-title em{color:var(--gold);font-style:italic;font-weight:400}
+.hero-sub{color:#aaa;font-size:1rem;font-weight:300;line-height:1.7;max-width:480px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--black);border:none;padding:.9rem 2.5rem;font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all .2s}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fff;border:1px solid #555;padding:.9rem 2.5rem;font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SHOP */
+.shop-header{background:var(--black);padding:3rem 2rem 2.5rem;text-align:center}
+.shop-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:#fff;font-weight:300;letter-spacing:3px}
+.shop-title span{color:var(--gold)}
+.shop-divider{width:60px;height:1px;background:var(--gold);margin:1rem auto 0}
+.filters-bar{background:var(--dark2);padding:1.2rem 2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid #2a2a2a}
+.filter-label{color:#888;font-size:.72rem;letter-spacing:2px;text-transform:uppercase}
+.filter-btn{background:transparent;border:1px solid #333;color:#ccc;padding:.4rem 1.1rem;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:600}
+.search-box{margin-left:auto;background:#1f1f1f;border:1px solid #333;color:#fff;padding:.45rem 1rem;font-family:'Jost',sans-serif;font-size:.8rem;outline:none;min-width:200px}
+.search-box::placeholder{color:#555}
+.search-box:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;padding:2.5rem 2rem;background:var(--light)}
+
+/* CARD */
+.card{background:#fff;cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4;background:#eee}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img{transform:scale(1.06)}
+.card-tag{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--black);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.25rem .6rem}
+.card-tag.luxury{background:var(--black);color:var(--gold)}
+.card-tag.sale{background:var(--red);color:#fff}
+.card-tag.bestseller{background:#2e7d32;color:#fff}
+.card-info{padding:1.2rem 1rem 1.4rem}
+.card-cat{color:var(--gold);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--black);margin-bottom:.5rem}
+.card-price{font-size:.95rem;font-weight:600;color:var(--dark)}
+
+/* DETAIL */
+.detail-page{background:var(--light);padding:3rem 2rem;min-height:calc(100vh - 68px)}
+.detail-back{background:none;border:none;color:var(--gold);font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-bottom:2rem;display:flex;align-items:center;gap:.5rem}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;margin:0 auto}
+.detail-img{width:100%;aspect-ratio:3/4;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.detail-cat{color:var(--gold);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem}
+.detail-name{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:400;line-height:1.15;margin-bottom:1rem}
+.detail-price{font-size:1.5rem;font-weight:600;margin-bottom:2rem}
+.detail-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:.6rem;margin-top:1.5rem}
+.size-options,.color-options{display:flex;gap:.5rem;flex-wrap:wrap}
+.size-btn{border:1px solid #ccc;background:transparent;padding:.45rem .9rem;font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s}
+.size-btn:hover,.size-btn.active{background:var(--black);color:#fff;border-color:var(--black)}
+.color-chip{border:1px solid #ddd;background:none;padding:.3rem .8rem;font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s}
+.color-chip.active{border-color:var(--gold);color:var(--gold);font-weight:600}
+.add-cart-btn{width:100%;background:var(--black);color:#fff;border:1px solid var(--black);padding:1rem;font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:2rem;font-weight:500;transition:all .2s}
+.add-cart-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.detail-desc{color:#555;font-size:.9rem;line-height:1.8;margin-top:1.5rem;font-weight:300}
+
+/* CART */
+.cart-page{max-width:900px;margin:0 auto;padding:3rem 2rem;min-height:calc(100vh - 68px)}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;margin-bottom:.5rem}
+.gold-line{width:50px;height:2px;background:var(--gold);margin-bottom:2.5rem}
+.cart-item{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid #e8e2d8}
+.cart-item-img{width:90px;height:110px;object-fit:cover}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+.cart-item-meta{font-size:.78rem;color:#888;margin-top:.3rem}
+.cart-item-price{font-weight:600}
+.qty-ctrl{display:flex;align-items:center;gap:.5rem;margin-top:.8rem}
+.qty-btn{width:28px;height:28px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.qty-btn:hover{border-color:var(--gold)}
+.qty-num{font-size:.9rem;font-weight:600;min-width:20px;text-align:center}
+.remove-btn{background:none;border:none;color:#aaa;cursor:pointer;font-size:.75rem;margin-top:.5rem;letter-spacing:1px;text-transform:uppercase;font-family:'Jost',sans-serif}
+.remove-btn:hover{color:var(--red)}
+.cart-summary{background:var(--black);padding:2rem;margin-top:2.5rem;color:#fff}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:.8rem;font-size:.9rem}
+.summary-total{border-top:1px solid #333;padding-top:.8rem;font-size:1.1rem;font-weight:600;color:var(--gold-light);display:flex;justify-content:space-between}
+.empty-cart{text-align:center;padding:5rem 2rem}
+.empty-cart p{color:#888;margin-bottom:2rem}
+
+/* CHECKOUT */
+.checkout-page{max-width:800px;margin:0 auto;padding:3rem 2rem;min-height:calc(100vh - 68px)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+.form-label{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:#666}
+.form-input{border:1px solid #ddd;padding:.75rem 1rem;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;background:#fff;transition:border .2s}
+.form-input:focus{border-color:var(--gold)}
+.section-head{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid #e8e2d8}
+.order-review{background:#f5f0e8;padding:1.5rem;margin-top:2rem}
+.order-item{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.5rem}
+.order-total{border-top:1px solid #d4c9b0;padding-top:.8rem;font-weight:700;font-size:1rem;display:flex;justify-content:space-between}
+
+/* SUCCESS */
+.success-page{min-height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center;background:var(--light)}
+.success-card{text-align:center;padding:4rem 3rem;background:#fff;max-width:500px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.success-icon{font-size:3.5rem;margin-bottom:1rem}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin-bottom:.8rem}
+.success-sub{color:#666;font-size:.9rem;line-height:1.7;margin-bottom:2rem}
+.order-num{color:var(--gold);font-weight:700;font-size:1.1rem;margin-bottom:2rem}
+
+/* ADMIN */
+.admin-page{padding:2rem;min-height:calc(100vh - 68px)}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:2rem}
+.admin-card{background:#fff;padding:1.2rem;border:1px solid #e8e2d8;display:flex;gap:1rem;align-items:flex-start}
+.admin-card img{width:70px;height:85px;object-fit:cover}
+.admin-name{font-weight:600;font-size:.95rem;margin-bottom:.2rem}
+.admin-meta{font-size:.78rem;color:#888}
+.admin-price{font-weight:700;color:var(--gold);margin-top:.4rem}
+.admin-login{max-width:400px;margin:5rem auto;background:#fff;padding:3rem;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
+.stat-card{background:var(--black);padding:1.5rem;color:#fff;text-align:center}
+.stat-num{font-size:2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.75rem;color:#888;letter-spacing:1px;text-transform:uppercase;margin-top:.3rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--black);color:var(--gold-light);padding:1rem 1.5rem;font-size:.85rem;z-index:999;animation:slideIn .3s ease;border-left:3px solid var(--gold)}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* FOOTER */
+.footer{background:var(--black);padding:3rem 2rem;text-align:center;border-top:1px solid #1f1f1f}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem}
+.footer-text{color:#555;font-size:.78rem;letter-spacing:1px}
+.ticker{background:var(--dark2);padding:.9rem 2rem;display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #222}
+.ticker span{color:#888;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase}
+.ticker span em{color:var(--gold);font-style:normal}
+
+@media(max-width:768px){
+  .detail-grid{grid-template-columns:1fr;gap:2rem}
+  .nav-links{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .cart-item{grid-template-columns:70px 1fr;gap:1rem}
+  .cart-item-price{grid-column:2}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-left">
+    <div style="display:flex;gap:.3rem">
+      <button class="hist-btn" id="backBtn" onclick="goBack()" disabled title="Go Back">&#8592;</button>
+      <button class="hist-btn" id="fwdBtn" onclick="goForward()" disabled title="Go Forward">&#8594;</button>
+    </div>
+    <div class="nav-logo" onclick="navigate('home')">Yeboah <span>Collections</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" id="navHome" onclick="navigate('home')">Home</button>
+    <button class="nav-link" id="navShop" onclick="navigate('shop')">Shop</button>
+    <button class="nav-link" id="navAdmin" onclick="navigate('admin')">Admin</button>
+  </div>
+  <button class="cart-btn" onclick="navigate('cart')">🛍 Cart <span class="badge" id="cartBadge">0</span></button>
+</nav>
+
+<!-- PAGES -->
+<div id="page-home"></div>
+<div id="page-shop" style="display:none"></div>
+<div id="page-detail" style="display:none"></div>
+<div id="page-cart" style="display:none"></div>
+<div id="page-checkout" style="display:none"></div>
+<div id="page-success" style="display:none"></div>
+<div id="page-admin" style="display:none"></div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const PRODUCTS = [
+  {id:1,name:"Kente Royale Blazer",price:2457,category:"Men",sizes:["S","M","L","XL"],colors:["Gold","Black"],image:"https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=500&q=80",tag:"New"},
+  {id:2,name:"Ankara Wrap Dress",price:1885,category:"Women",sizes:["XS","S","M","L"],colors:["Red","Blue","Gold"],image:"https://images.unsplash.com/photo-1601762603339-fd61e28b698a?w=500&q=80",tag:"Bestseller"},
+  {id:3,name:"Heritage Linen Shirt",price:1274,category:"Men",sizes:["S","M","L","XL","XXL"],colors:["White","Cream"],image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80",tag:""},
+  {id:4,name:"Dashiki Print Top",price:975,category:"Women",sizes:["XS","S","M","L","XL"],colors:["Orange","Green","Purple"],image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80",tag:"Sale"},
+  {id:5,name:"Mini Kente Skirt",price:1456,category:"Women",sizes:["XS","S","M","L"],colors:["Multi"],image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&q=80",tag:""},
+  {id:6,name:"Junior Safari Suit",price:845,category:"Kids",sizes:["2T","4T","6","8","10"],colors:["Khaki","Olive"],image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&q=80",tag:"New"},
+  {id:7,name:"Adire Trousers",price:1755,category:"Men",sizes:["S","M","L","XL"],colors:["Indigo","Black"],image:"https://images.unsplash.com/photo-1604176354204-9268737828e4?w=500&q=80",tag:""},
+  {id:8,name:"Gold Trim Evening Gown",price:4160,category:"Women",sizes:["XS","S","M","L"],colors:["Black","Navy"],image:"https://images.unsplash.com/photo-1566479179817-1c2e0a05c879?w=500&q=80",tag:"Luxury"},
+  {id:9,name:"Kids Ankara Dress",price:715,category:"Kids",sizes:["2T","4T","6","8"],colors:["Pink","Yellow"],image:"https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500&q=80",tag:""},
+  {id:10,name:"Boubou Grand Robe",price:3575,category:"Men",sizes:["M","L","XL","XXL"],colors:["White","Gold","Blue"],image:"https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=500&q=80",tag:"Luxury"},
+  {id:11,name:"Wax Print Jumpsuit",price:2054,category:"Women",sizes:["XS","S","M","L","XL"],colors:["Multi"],image:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80",tag:"New"},
+  {id:12,name:"Junior Kente Shorts",price:546,category:"Kids",sizes:["4T","6","8","10","12"],colors:["Multi"],image:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500&q=80",tag:""}
+];
+
+// ── STATE ─────────────────────────────────────────────────────
+let history = ["home"], histIdx = 0;
+let cart = {}, quantities = {};
+let selProduct = null, selSize = "", selColor = "";
+let shopFilter = "All", shopSearch = "";
+let adminLoggedIn = false;
+let checkoutData = {firstName:"",lastName:"",email:"",phone:"",address:"",city:"",country:"Ghana",cardNum:"",expiry:"",cvv:""};
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function navigate(page) {
+  history = history.slice(0, histIdx + 1);
+  history.push(page);
+  histIdx = history.length - 1;
+  showPage(page);
+}
+function goBack() {
+  if (histIdx > 0) { histIdx--; showPage(history[histIdx]); }
+}
+function goForward() {
+  if (histIdx < history.length - 1) { histIdx++; showPage(history[histIdx]); }
+}
+function showPage(page) {
+  ["home","shop","detail","cart","checkout","success","admin"].forEach(p => {
+    document.getElementById("page-"+p).style.display = "none";
+  });
+  document.getElementById("page-"+page).style.display = "block";
+  document.getElementById("backBtn").disabled = histIdx <= 0;
+  document.getElementById("fwdBtn").disabled = histIdx >= history.length - 1;
+  ["navHome","navShop","navAdmin"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+  if (page==="home") document.getElementById("navHome")?.classList.add("active");
+  if (page==="shop") document.getElementById("navShop")?.classList.add("active");
+  if (page==="admin") document.getElementById("navAdmin")?.classList.add("active");
+  renderPage(page);
+  window.scrollTo(0,0);
+}
+
+// ── CART HELPERS ──────────────────────────────────────────────
+function cartCount() { return Object.keys(cart).length; }
+function cartTotal() {
+  return Object.values(cart).reduce((s,i) => s + i.price * (quantities[i.cartId]||1), 0);
+}
+function updateBadge() { document.getElementById("cartBadge").textContent = cartCount(); }
+function addToCart(product, size, color) {
+  if (!size) { showToast("⚠ Please select a size"); return; }
+  const id = `${product.id}-${size}-${color}`;
+  if (cart[id]) { quantities[id] = (quantities[id]||1)+1; }
+  else { cart[id] = {...product, cartId:id, size, color}; quantities[id]=1; }
+  updateBadge();
+  showToast(`✓ ${product.name} added to cart`);
+  navigate("shop");
+}
+function fmt(n) { return "GH₵ " + n.toLocaleString(); }
+
+// ── TOAST ─────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display="none", 3000);
+}
+
+// ── RENDER PAGES ──────────────────────────────────────────────
+function renderPage(page) {
+  const el = document.getElementById("page-"+page);
+  if (page==="home") renderHome(el);
+  else if (page==="shop") renderShop(el);
+  else if (page==="detail") renderDetail(el);
+  else if (page==="cart") renderCart(el);
+  else if (page==="checkout") renderCheckout(el);
+  else if (page==="success") renderSuccess(el);
+  else if (page==="admin") renderAdmin(el);
+}
+
+function renderHome(el) {
+  el.innerHTML = `
+  <div class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-tag">New Season 2025 Collection</div>
+      <h1 class="hero-title">Wear the<br><em>Heritage.</em><br>Own the Future.</h1>
+      <p class="hero-sub">Premium African fashion for every occasion — blending ancestral artistry with modern luxury. Handcrafted for those who carry culture with pride.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="navigate('shop')">Shop the Collection</button>
+        <button class="btn-outline" onclick="shopFilter='Women';navigate('shop')">Explore Women</button>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <span><em>✦</em> Free Shipping on Orders GH₵1,950+</span>
+    <span><em>✦</em> Authentic African Fabrics</span>
+    <span><em>✦</em> Easy Returns Within 14 Days</span>
+    <span><em>✦</em> Secure Checkout</span>
+  </div>
+  <div style="padding:4rem 2rem;background:var(--light)">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div style="color:var(--gold);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem">Curated for You</div>
+      <h2 class="serif" style="font-size:2.2rem;font-weight:400">Featured Pieces</h2>
+      <div class="gold-line" style="margin:.8rem auto 0"></div>
+    </div>
+    <div class="grid" style="padding:0">
+      ${PRODUCTS.slice(0,4).map(p => productCardHTML(p)).join("")}
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-gold" onclick="navigate('shop')">View All Products</button>
+    </div>
+  </div>
+  <div class="footer"><div class="footer-logo">Yeboah Collections</div><div class="footer-text">© 2025 Yeboah Collections · Made with Pride in Ghana</div></div>`;
+}
+
+function productCardHTML(p) {
+  return `<div class="card" onclick="openDetail(${p.id})">
+    <div class="card-img-wrap">
+      <img class="card-img" src="${p.image}" alt="${p.name}" loading="lazy"/>
+      ${p.tag ? `<span class="card-tag ${p.tag.toLowerCase()}">${p.tag}</span>` : ""}
+    </div>
+    <div class="card-info">
+      <div class="card-cat">${p.category}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-price">${fmt(p.price)}</div>
+    </div>
+  </div>`;
+}
+
+function renderShop(el) {
+  const filtered = PRODUCTS.filter(p =>
+    (shopFilter==="All" || p.category===shopFilter) &&
+    p.name.toLowerCase().includes(shopSearch.toLowerCase())
+  );
+  el.innerHTML = `
+  <div class="shop-header">
+    <h1 class="shop-title">The <span>Collection</span></h1>
+    <div class="shop-divider"></div>
+  </div>
+  <div class="filters-bar">
+    <span class="filter-label">Filter:</span>
+    ${["All","Men","Women","Kids"].map(c => `<button class="filter-btn ${shopFilter===c?'active':''}" onclick="shopFilter='${c}';navigate('shop')">${c}</button>`).join("")}
+    <input class="search-box" placeholder="Search items…" value="${shopSearch}" oninput="shopSearch=this.value;renderPage('shop')" />
+  </div>
+  ${filtered.length === 0 ? `<div style="text-align:center;padding:4rem;color:#888">No items found.</div>` : `<div class="grid">${filtered.map(p => productCardHTML(p)).join("")}</div>`}
+  <div class="footer"><div class="footer-logo">Yeboah Collections</div><div class="footer-text">© 2025 Yeboah Collections · Made with Pride in Ghana</div></div>`;
+}
+
+function openDetail(id) {
+  selProduct = PRODUCTS.find(p => p.id===id);
+  selSize = selProduct.sizes[0];
+  selColor = selProduct.colors[0];
+  navigate("detail");
+}
+
+function renderDetail(el) {
+  const p = selProduct;
+  if (!p) return;
+  el.innerHTML = `
+  <div class="detail-page">
+    <button class="detail-back" onclick="goBack()">← Back to Shop</button>
+    <div class="detail-grid">
+      <img class="detail-img" src="${p.image}" alt="${p.name}"/>
+      <div>
+        <div class="detail-cat">${p.category}</div>
+        <h1 class="detail-name serif">${p.name}</h1>
+        <div class="detail-price">${fmt(p.price)}</div>
+        <div class="detail-label">Select Size</div>
+        <div class="size-options">
+          ${p.sizes.map(s => `<button class="size-btn ${selSize===s?'active':''}" onclick="selSize='${s}';renderPage('detail')">${s}</button>`).join("")}
+        </div>
+        <div class="detail-label">Select Color</div>
+        <div class="color-options">
+          ${p.colors.map(c => `<button class="color-chip ${selColor===c?'active':''}" onclick="selColor='${c}';renderPage('detail')">${c}</button>`).join("")}
+        </div>
+        <button class="add-cart-btn" onclick="addToCart(selProduct,selSize,selColor)">Add to Cart — ${fmt(p.price)}</button>
+        <p class="detail-desc">An exquisite piece from the Yeboah Collections artisan line. Crafted with premium imported and locally-sourced African textiles, this garment celebrates the rich cultural heritage of Ghana while delivering contemporary style and comfort. Perfect for special occasions, cultural events, or everyday luxury.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:2rem;font-size:.78rem;color:#888">
+          <span>✓ Free shipping over GH₵1,950</span>
+          <span>✓ Easy 14-day returns</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCart(el) {
+  const items = Object.values(cart);
+  const total = cartTotal();
+  const shipping = total >= 1950 ? 0 : 85;
+  el.innerHTML = items.length===0 ? `
+  <div class="cart-page">
+    <h1 class="page-title serif">Shopping Cart</h1>
+    <div class="gold-line"></div>
+    <div class="empty-cart">
+      <div style="font-size:3rem;margin-bottom:1rem">🛍</div>
+      <p>Your cart is empty. Discover our collection.</p>
+      <button class="btn-gold" onclick="navigate('shop')">Browse Collection</button>
+    </div>
+  </div>` : `
+  <div class="cart-page">
+    <h1 class="page-title serif">Shopping Cart</h1>
+    <div class="gold-line"></div>
+    ${items.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.image}" alt="${item.name}"/>
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">Size: ${item.size} · Color: ${item.color}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="updateQty('${item.cartId}',-1)">−</button>
+          <span class="qty-num">${quantities[item.cartId]||1}</span>
+          <button class="qty-btn" onclick="updateQty('${item.cartId}',1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem('${item.cartId}')">Remove</button>
+      </div>
+      <div class="cart-item-price">${fmt(item.price * (quantities[item.cartId]||1))}</div>
+    </div>`).join("")}
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span>${fmt(total)}</span></div>
+      <div class="summary-row"><span>Shipping</span><span>${shipping===0?"Free":fmt(shipping)}</span></div>
+      <div class="summary-total"><span>Total</span><span>${fmt(total+shipping)}</span></div>
+      <button class="btn-gold" style="width:100%;margin-top:1.5rem" onclick="navigate('checkout')">Proceed to Checkout</button>
+    </div>
+  </div>`;
+}
+
+function updateQty(id, delta) {
+  const newQ = (quantities[id]||1) + delta;
+  if (newQ < 1) { delete cart[id]; delete quantities[id]; }
+  else quantities[id] = newQ;
+  updateBadge();
+  renderPage("cart");
+}
+function removeItem(id) {
+  delete cart[id]; delete quantities[id];
+  updateBadge();
+  renderPage("cart");
+}
+
+function renderCheckout(el) {
+  const items = Object.values(cart);
+  const total = cartTotal();
+  const shipping = total >= 1950 ? 0 : 85;
+  const field = (key, label, placeholder="", type="text") =>
+    `<div class="form-group">
+      <label class="form-label">${label} *</label>
+      <input class="form-input" type="${type}" placeholder="${placeholder}" value="${checkoutData[key]||''}"
+        oninput="checkoutData['${key}']=this.value"/>
+    </div>`;
+  el.innerHTML = `
+  <div class="checkout-page">
+    <h1 class="page-title serif">Checkout</h1>
+    <div class="gold-line"></div>
+    <div class="section-head">Delivery Information</div>
+    <div class="form-grid">
+      ${field("firstName","First Name")}
+      ${field("lastName","Last Name")}
+    </div>
+    ${field("email","Email Address","","email")}
+    ${field("phone","Phone Number","","tel")}
+    ${field("address","Delivery Address")}
+    <div class="form-grid">
+      ${field("city","City")}
+      <div class="form-group">
+        <label class="form-label">Country</label>
+        <input class="form-input" value="${checkoutData.country}" oninput="checkoutData.country=this.value"/>
+      </div>
+    </div>
+    <div class="section-head">Payment Details</div>
+    <div class="form-group">
+      <label class="form-label">Card Number *</label>
+      <input class="form-input" placeholder="0000 0000 0000 0000" maxlength="19" value="${checkoutData.cardNum}"
+        oninput="checkoutData.cardNum=this.value"/>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Expiry Date *</label>
+        <input class="form-input" placeholder="MM/YY" value="${checkoutData.expiry}" oninput="checkoutData.expiry=this.value"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">CVV *</label>
+        <input class="form-input" placeholder="123" maxlength="3" value="${checkoutData.cvv}" oninput="checkoutData.cvv=this.value"/>
+      </div>
+    </div>
+    <div class="order-review">
+      <div style="font-weight:600;margin-bottom:.8rem;font-size:.85rem;letter-spacing:1px;text-transform:uppercase">Order Summary</div>
+      ${items.map(i => `<div class="order-item"><span>${i.name} × ${quantities[i.cartId]||1}</span><span>${fmt(i.price*(quantities[i.cartId]||1))}</span></div>`).join("")}
+      <div class="order-total"><span>Total</span><span>${fmt(total+shipping)}</span></div>
+    </div>
+    <button class="btn-gold" style="width:100%;margin-top:2rem;padding:1.1rem" onclick="placeOrder()">Place Order & Pay</button>
+    <button class="btn-outline" style="width:100%;margin-top:.8rem;padding:1rem;border-color:#ccc;color:#666" onclick="navigate('cart')">← Back to Cart</button>
+  </div>`;
+}
+
+function placeOrder() {
+  const req = ["firstName","lastName","email","address","cardNum","expiry","cvv"];
+  for (const f of req) { if (!checkoutData[f]) { showToast("⚠ Please fill all required fields"); return; } }
+  cart = {}; quantities = {};
+  updateBadge();
+  navigate("success");
+}
+
+function renderSuccess(el) {
+  const orderNum = "YC-" + Math.floor(Math.random()*90000+10000);
+  el.innerHTML = `
+  <div class="success-page">
+    <div class="success-card">
+      <div class="success-icon">✨</div>
+      <h1 class="success-title serif">Order Placed!</h1>
+      <div class="order-num">Order #${orderNum}</div>
+      <p class="success-sub">Thank you for shopping with <strong>Yeboah Collections</strong>. Your order has been received and will be processed within 24 hours. A confirmation has been sent to your email.</p>
+      <button class="btn-gold" onclick="checkoutData={firstName:'',lastName:'',email:'',phone:'',address:'',city:'',country:'Ghana',cardNum:'',expiry:'',cvv:''};navigate('home')">Continue Shopping</button>
+    </div>
+  </div>`;
+}
+
+function renderAdmin(el) {
+  if (!adminLoggedIn) {
+    el.innerHTML = `
+    <div style="background:var(--light);min-height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center">
+      <div class="admin-login">
+        <h2 class="serif" style="font-size:1.8rem;margin-bottom:.5rem">Admin Panel</h2>
+        <div class="gold-line" style="margin-bottom:1.5rem"></div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="adminPassInput" placeholder="Enter password"
+            onkeydown="if(event.key==='Enter')checkAdminLogin()"/>
+        </div>
+        <button class="btn-gold" style="width:100%;margin-top:1rem" onclick="checkAdminLogin()">Login</button>
+        <p style="font-size:.75rem;color:#aaa;margin-top:1rem;text-align:center">Demo password: yeboah2024</p>
+      </div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = `
+  <div class="admin-page">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h1 class="page-title serif">Admin Dashboard</h1>
+        <div class="gold-line"></div>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <div style="background:var(--black);color:var(--gold);padding:.6rem 1.2rem;font-size:.85rem">${PRODUCTS.length} Products · ${cartCount()} Cart Items</div>
+        <button class="btn-outline" style="padding:.6rem 1.2rem;border-color:#ccc;color:#666" onclick="adminLoggedIn=false;renderPage('admin')">Logout</button>
+      </div>
+    </div>
+    <div class="stat-grid">
+      ${[["Total Products",PRODUCTS.length,"📦"],["Men's",PRODUCTS.filter(p=>p.category==="Men").length,"👔"],["Women's",PRODUCTS.filter(p=>p.category==="Women").length,"👗"],["Kids'",PRODUCTS.filter(p=>p.category==="Kids").length,"🧒"]].map(([l,v,i])=>`
+      <div class="stat-card"><div style="font-size:1.8rem;margin-bottom:.5rem">${i}</div><div class="stat-num">${v}</div><div class="stat-label">${l}</div></div>`).join("")}
+    </div>
+    <h3 style="font-size:1rem;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:.5rem">Product Inventory</h3>
+    <div class="admin-grid">
+      ${PRODUCTS.map(p=>`
+      <div class="admin-card">
+        <img src="${p.image}" alt="${p.name}"/>
+        <div>
+          <div class="admin-name">${p.name}</div>
+          <div class="admin-meta">${p.category} · Sizes: ${p.sizes.join(", ")}</div>
+          <div class="admin-meta">Colors: ${p.colors.join(", ")}</div>
+          ${p.tag?`<span style="display:inline-block;background:var(--gold);color:var(--black);font-size:.62rem;padding:.15rem .5rem;letter-spacing:1px;margin-top:.4rem;text-transform:uppercase;font-weight:700">${p.tag}</span>`:""}
+          <div class="admin-price">${fmt(p.price)}</div>
+        </div>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function checkAdminLogin() {
+  const val = document.getElementById("adminPassInput")?.value;
+  if (val === "yeboah2024") { adminLoggedIn = true; renderPage("admin"); }
+  else showToast("⚠ Incorrect password");
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+showPage("home");
+</script>
+</body>
+</html>
